@@ -23,10 +23,11 @@ services:
       - vidapi-prod
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/v1/health"]
-      interval: 30s
       timeout: 5s
-      start_period: 20s
+      interval: 73s
       retries: 3
+      start_period: 120s
+      start_interval: 5s
     restart: unless-stopped
 
   worker:
@@ -53,10 +54,11 @@ services:
       - vidapi-prod
     healthcheck:
       test: ["CMD", "bash", "/usr/local/bin/worker-healthcheck.sh"]
-      interval: 30s
       timeout: 10s
-      start_period: 45s
+      interval: 79s
       retries: 3
+      start_period: 120s
+      start_interval: 5s
     restart: unless-stopped
 
   postgres:
@@ -71,10 +73,11 @@ services:
       - vidapi-prod
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 10s
       timeout: 5s
-      start_period: 10s
-      retries: 5
+      interval: 83s
+      retries: 3
+      start_period: 120s
+      start_interval: 5s
     restart: unless-stopped
 
   redis:
@@ -95,10 +98,11 @@ services:
           "CMD-SHELL",
           "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG",
         ]
-      interval: 10s
       timeout: 5s
-      start_period: 5s
-      retries: 5
+      interval: 89s
+      retries: 3
+      start_period: 120s
+      start_interval: 5s
     restart: unless-stopped
 
   minio:
@@ -119,10 +123,11 @@ services:
       - vidapi-prod
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 10s
       timeout: 5s
-      start_period: 10s
-      retries: 5
+      interval: 97s
+      retries: 3
+      start_period: 120s
+      start_interval: 5s
     restart: unless-stopped
 
 networks:
